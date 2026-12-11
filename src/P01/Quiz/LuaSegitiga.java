@@ -1,4 +1,4 @@
-package P1.Quiz;
+package P01.Quiz;
 
 public class LuaSegitiga {
     

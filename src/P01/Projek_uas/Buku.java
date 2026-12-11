@@ -1,4 +1,4 @@
-package P1.Projek_uas;
+package P01.Projek_uas;
 
 import java.util.Scanner;
 
