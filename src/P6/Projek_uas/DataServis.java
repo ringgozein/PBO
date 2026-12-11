@@ -1,4 +1,4 @@
-package pertemuan_5;
+package P6.Projek_uas;
 
 public class DataServis {
 

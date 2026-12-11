@@ -1,4 +1,4 @@
-package P2;
+package P2.Quiz;
 
 import java.util.Scanner;
 

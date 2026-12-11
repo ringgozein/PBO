@@ -1,5 +1,5 @@
 
-package P9;
+package P10.Projek_uas;
 
 import java.util.Scanner;
 
@@ -54,6 +54,11 @@ public class BengkelMotor {
     // Input data konsumen
     static void inputKonsumen() {
 
+        if (jumlah >= data.length) {
+            System.out.println("Data konsumen sudah penuh!");
+            return;
+        }
+
         System.out.print("Plat motor: ");
         String plat = input.nextLine();
 
@@ -71,6 +76,12 @@ public class BengkelMotor {
         System.out.print("Kategori: ");
         int kategori = input.nextInt();
 
+        if (kategori != 1 && kategori != 2) {
+            System.out.println("Kategori salah!");
+            input.nextLine();
+            return;
+        }
+
         System.out.print("Biaya jasa: ");
         double jasa = input.nextDouble();
 
@@ -85,29 +96,38 @@ public class BengkelMotor {
 
         // Polymorphism
         if (kategori == 1) {
-            pelanggan = new ServisRingan(nomorAntrian, plat,
-                    motor, keluhan, telepon,
-                    jasa, sparepart, tambahan);
-
-        } else if (kategori == 2) {
-            pelanggan = new ServisBerat(nomorAntrian, plat,
-                    motor, keluhan, telepon,
-                    jasa, sparepart, tambahan);
+            pelanggan = new ServisRingan(
+                nomorAntrian, plat, motor, keluhan,
+                telepon, jasa, sparepart, tambahan
+            );
 
         } else {
-            System.out.println("Kategori salah!");
-            return;
+            pelanggan = new ServisBerat(
+                nomorAntrian, plat, motor, keluhan,
+                telepon, jasa, sparepart, tambahan
+            );
         }
 
         data[jumlah] = pelanggan;
         jumlah++;
         nomorAntrian++;
 
+        // Menampilkan hasil polymorphism
+        tampilkanPolymorphism(pelanggan);
+
         // Membagi konsumen ke mekanik kosong
         masukkanKeMekanik();
 
         System.out.println("Antrian: " + pelanggan.getNomor());
         System.out.println("Status: " + pelanggan.getStatus());
+    }
+
+    // Contoh penggunaan polymorphism
+    static void tampilkanPolymorphism(DataServis pelanggan) {
+
+        System.out.println("\n=== POLYMORPHISM ===");
+        System.out.println("Kategori Servis: "
+                + pelanggan.getKategori());
     }
 
     // Mengisi mekanik yang kosong
@@ -204,6 +224,6 @@ public class BengkelMotor {
             data[i].tampilkanData();
         }
 
-        System.out.println("Jumlah konsumen: " + jumlah);
+        System.out.println("\nJumlah konsumen: " + jumlah);
     }
 }

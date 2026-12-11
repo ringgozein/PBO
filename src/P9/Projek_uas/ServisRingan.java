@@ -1,5 +1,5 @@
 
-package P9;
+package P9.Projek_uas;
 
 public class ServisRingan extends DataServis {
 

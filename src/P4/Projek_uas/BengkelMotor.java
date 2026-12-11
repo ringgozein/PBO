@@ -1,4 +1,4 @@
-package Pertemuan_4;
+package P4.Projek_uas;
 
 import java.util.Scanner;
 

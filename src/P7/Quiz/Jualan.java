@@ -1,4 +1,4 @@
-package P7;
+package P7.Quiz;
 
 public class Jualan {
     public Jualan {

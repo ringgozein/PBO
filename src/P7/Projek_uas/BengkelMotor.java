@@ -1,5 +1,5 @@
 
-package P7;
+package P7.Projek_uas;
 
 import java.util.Scanner;
 

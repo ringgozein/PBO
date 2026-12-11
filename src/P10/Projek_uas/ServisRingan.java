@@ -1,10 +1,10 @@
 
-package P9;
+package P10.Projek_uas;
 
-public class ServisBerat extends DataServis {
+public class ServisRingan extends DataServis {
 
-    // Memanggil constructor dari kelas induk
-    public ServisBerat(int nomor, String plat, String motor,
+    // Constructor memanggil constructor kelas induk
+    public ServisRingan(int nomor, String plat, String motor,
             String keluhan, String telepon,
             double jasa, double sparepart, double tambahan) {
 
@@ -12,9 +12,9 @@ public class ServisBerat extends DataServis {
                 jasa, sparepart, tambahan);
     }
 
-    // Mengubah kategori dari kelas induk
+    // Override method dari kelas induk
     @Override
     public String getKategori() {
-        return "Servis Berat";
+        return "Servis Ringan";
     }
 }

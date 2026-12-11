@@ -1,7 +1,8 @@
 
-package P9;
+package P10.Projek_uas;
 
 public class DataServis {
+
     private int nomor;
     private String plat, motor, keluhan, telepon;
     private String mekanik, status;
@@ -25,7 +26,7 @@ public class DataServis {
         status = "Menunggu";
     }
 
-    // Method kategori, nantinya diubah oleh kelas anak
+    // Method kategori untuk polymorphism
     public String getKategori() {
         return "Servis Umum";
     }
@@ -57,6 +58,7 @@ public class DataServis {
 
     // Menampilkan data konsumen
     public void tampilkanData() {
+
         System.out.println("\n--- DATA SERVIS ---");
         System.out.println("Antrian  : " + nomor);
         System.out.println("Plat     : " + plat);

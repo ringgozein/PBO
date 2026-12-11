@@ -1,4 +1,4 @@
-package pertemuan_03.quis;
+package P3.Quis;
 
 import java.util.Scanner;
 

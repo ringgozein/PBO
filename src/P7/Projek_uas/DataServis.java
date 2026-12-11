@@ -1,5 +1,5 @@
 
-package P7;
+package P7.Projek_uas;
 
 public class DataServis {
 

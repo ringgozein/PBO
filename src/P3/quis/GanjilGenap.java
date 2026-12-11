@@ -1,4 +1,4 @@
-package P3.quis;
+package P3.Quis;
 
 import java.util.Scanner;
 

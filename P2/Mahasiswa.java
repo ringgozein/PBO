@@ -7,11 +7,11 @@ public class Mahasiswa {
     private String nim;
     private String nama;
     private double nilaiTugas;
-    private double nilaiUTS;s
+    private double nilaiUTS;
     private double nilaiUAS;
 
-    
-    public Mahasiswa(String nim, String nama, double nilaiTugas, double nilaiUTS, double nilaiUAS) {
+    // Constructor
+    Mahasiswa(String nim, String nama, double nilaiTugas, double nilaiUTS, double nilaiUAS) {
         this.nim = nim;
         this.nama = nama;
         setNilaiTugas(nilaiTugas);
@@ -19,7 +19,7 @@ public class Mahasiswa {
         setNilaiUAS(nilaiUAS);
     }
 
-    
+    // Getter
     public String getNim() {
         return nim;
     }
@@ -40,42 +40,42 @@ public class Mahasiswa {
         return nilaiUAS;
     }
 
-    
-    public void setNilaiTugas(double nilaiTugas) {
-        if (nilaiTugas >= 0 && nilaiTugas <= 100) {
-            this.nilaiTugas = nilaiTugas;
+    // Setter + validasi
+    public void setNilaiTugas(double nilai) {
+        if (nilai >= 0 && nilai <= 100) {
+            nilaiTugas = nilai;
         } else {
             System.out.println("Nilai tugas harus 0 - 100!");
-            this.nilaiTugas = 0;
+            nilaiTugas = 0;
         }
     }
 
-    public void setNilaiUTS(double nilaiUTS) {
-        if (nilaiUTS >= 0 && nilaiUTS <= 100) {
-            this.nilaiUTS = nilaiUTS;
+    public void setNilaiUTS(double nilai) {
+        if (nilai >= 0 && nilai <= 100) {
+            nilaiUTS = nilai;
         } else {
             System.out.println("Nilai UTS harus 0 - 100!");
-            this.nilaiUTS = 0;
+            nilaiUTS = 0;
         }
     }
 
-    public void setNilaiUAS(double nilaiUAS) {
-        if (nilaiUAS >= 0 && nilaiUAS <= 100) {
-            this.nilaiUAS = nilaiUAS;
+    public void setNilaiUAS(double nilai) {
+        if (nilai >= 0 && nilai <= 100) {
+            nilaiUAS = nilai;
         } else {
             System.out.println("Nilai UAS harus 0 - 100!");
-            this.nilaiUAS = 0;
+            nilaiUAS = 0;
         }
     }
 
-    
+    // Menghitung nilai akhir
     public double hitungNilaiAkhir() {
-        return (nilaiTugas * 0.30)
-             + (nilaiUTS * 0.30)
-             + (nilaiUAS * 0.40);
+        return (nilaiTugas * 0.3) +
+               (nilaiUTS * 0.3) +
+               (nilaiUAS * 0.4);
     }
 
-  
+    // Menentukan status
     public String tentukanStatus() {
         if (hitungNilaiAkhir() >= 60) {
             return "LULUS";
@@ -84,12 +84,10 @@ public class Mahasiswa {
         }
     }
 
-    
+    // Main
     public static void main(String[] args) {
 
         Scanner input = new Scanner(System.in);
-
-        System.out.println("=== DATA MAHASISWA ===");
 
         System.out.print("Masukkan NIM: ");
         String nim = input.nextLine();
@@ -106,25 +104,23 @@ public class Mahasiswa {
         System.out.print("Masukkan Nilai UAS: ");
         double uas = input.nextDouble();
 
-        
+        // Membuat object
         Mahasiswa mhs = new Mahasiswa(
-            nim,
-            nama,
-            tugas,
-            uts,
-            uas
+            nim, nama, tugas, uts, uas
         );
 
-        
-        System.out.println("\n=== HASIL NILAI ===");
-        System.out.println("NIM         : " + mhs.getNim());
-        System.out.println("Nama        : " + mhs.getNama());
-        System.out.println("Nilai Tugas : " + mhs.getNilaiTugas());
-        System.out.println("Nilai UTS   : " + mhs.getNilaiUTS());
-        System.out.println("Nilai UAS   : " + mhs.getNilaiUAS());
-        System.out.println("Nilai Akhir : " + mhs.hitungNilaiAkhir());
-        System.out.println("Status      : " + mhs.tentukanStatus());
+        // Output
+        System.out.println("\n=== DATA MAHASISWA ===");
+        System.out.println("NIM          : " + mhs.getNim());
+        System.out.println("Nama         : " + mhs.getNama());
+        System.out.println("Nilai Tugas  : " + mhs.getNilaiTugas());
+        System.out.println("Nilai UTS    : " + mhs.getNilaiUTS());
+        System.out.println("Nilai UAS    : " + mhs.getNilaiUAS());
+        System.out.println("Nilai Akhir  : " + mhs.hitungNilaiAkhir());
+        System.out.println("Status       : " + mhs.tentukanStatus());
 
         input.close();
     }
 }
+
+soal 2
